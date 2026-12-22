@@ -1,7 +1,7 @@
 # Contribuir a Santa Hermandad
 
-Santa Hermandad es el skin de [Casiopea](https://wiki.ead.pucv.cl) (Semantic
-MediaWiki de la e[ad] PUCV). Se escribe **desde cero** sobre `SkinMustache` de
+Santa Hermandad es el skin de [Amereida](http://amereida.cl) (Corporación
+Cultural Amereida). Se escribe **desde cero** sobre `SkinMustache` de
 MediaWiki 1.43, sin Bootstrap ni herencia de otros skins. Esta guía resume cómo
 trabajar en el repo sin romper sus invariantes.
 
@@ -88,8 +88,8 @@ skin; no hardcodees colores de la extensión.
 
 ## Desarrollo local
 
-El skin se prueba contra la réplica local de Casiopea
-(`~/Sites/casiopea/w`, servida en `http://casiopea.local/`), conectada por
+El skin se prueba contra la réplica local de Amereida
+(`~/Sites/amereida/w`, servida en `http://amereida.local/`), conectada por
 symlink `w/skins/Santa Hermandad → skins/santa-hermandad`. Comparación A/B en cualquier
 página: `?useskin=santa-hermandad` vs `?useskin=vector-2022`.
 
@@ -97,7 +97,7 @@ Tras editar CSS/JS/plantillas, recarga; ResourceLoader versiona por hash. Para
 ver el CSS servido como en producción (minificado):
 
 ```bash
-curl -s "http://casiopea.local/load.php?modules=skins.santa-hermandad.styles&only=styles&skin=santa-hermandad"
+curl -s "http://amereida.local/load.php?modules=skins.santa-hermandad.styles&only=styles&skin=santa-hermandad"
 ```
 
 ## Versionado, changelog y commits

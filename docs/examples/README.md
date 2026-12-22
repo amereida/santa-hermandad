@@ -4,7 +4,7 @@ Assets para **validar el flujo de configuración del logo** (opción
 `$wgSanta HermandadIsotypePath` / `$wgSanta HermandadIconPath`) antes de poner un logo
 real. Cumplen el contrato del [README principal](../../README.md) → sección
 *Logo / isotipo* (todo `currentColor`, fondo transparente, monocromo,
-autocontenido) y son **a propósito distintos** del isotipo de Casiopea, para
+autocontenido) y son **a propósito distintos** del isotipo de Amereida, para
 que el cambio se note a simple vista.
 
 | Archivo | Config a probar | Proporción |
@@ -15,4 +15,4 @@ que el cambio se note a simple vista.
 **No son logos de producción.** Sirven solo para confirmar que la cadena
 config → SVG en disco → incrustado inline → tematizado claro/oscuro funciona en
 el servidor. Tras validar, se quitan las líneas de config (vuelve el logo de
-Casiopea del bundle) o se apuntan al logo real reubicado.
+Amereida del bundle) o se apuntan al logo real reubicado.

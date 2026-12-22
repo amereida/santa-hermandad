@@ -22,7 +22,7 @@ Mapa:
 | **Impresión** | [`resources/print.css`](../resources/print.css) |
 | **Estilos de extensiones** (22 extensiones absorbidas, sin reestructurar su DOM) | [`resources/skinStyles/`](../resources/skinStyles/) — ver [`EXTENSIONES.md`](EXTENSIONES.md) |
 | **Íconos** (sprite Feather inline; símbolos `#sn-i-*`) | [`includes/templates/ShIcons.mustache`](../includes/templates/ShIcons.mustache) |
-| **Isotipo / logotipo** (SVG editable, monocromo, colorizable con `currentColor`; enlaza a portada; el wordmark va dentro) | [`resources/casiopea.svg`](../resources/casiopea.svg) (wordmark) y [`resources/casiopea-icon.svg`](../resources/casiopea-icon.svg) (glifo compacto) |
+| **Isotipo / logotipo** (SVG editable, monocromo, colorizable con `currentColor`; enlaza a portada; el wordmark va dentro) | [`resources/amereida.svg`](../resources/amereida.svg) (wordmark) y [`resources/amereida-icon.svg`](../resources/amereida-icon.svg) (glifo compacto) |
 | **Estructura/orden del chrome** | [`includes/templates/skin.mustache`](../includes/templates/skin.mustache) (+ [parciales](../includes/templates/)) |
 | **Textos de interfaz** | [`i18n/es.json`](../i18n/es.json), [`i18n/en.json`](../i18n/en.json) |
 

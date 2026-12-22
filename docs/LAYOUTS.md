@@ -25,14 +25,16 @@ Breakpoints clave (mismos valores en CSS y en JS):
 │  body  (fondo --sn-field, gris ahuesado, con grano sutil)              │
 │ ┌─ .sn-app ────────────────────────────────────────────────────────┐   │
 │ │┌─ .sn-header / .sn-header-bar ────────────────────────────────┐  │   │
-│ ││ [☆ Casiopea] [☰▾]   [🔍 buscar…]      [✎] [▤▾]   [🔔][👤][⚙]│  │   │
-│ ││ │            │       │                │   │       │   │   │  │  │   │
-│ ││ │            └ sitenav (megamenú)     │   │       │   │   └ sn-prefs-trigger
-│ ││ │              "Navegación"           │   │       │   └ user-menu          │
-│ ││ │                                     │   │       └ notificaciones (Echo)  │
-│ ││ │                                     │   └ menú "Página" (.sn-pagemenu)   │
-│ ││ │                                     └ lápiz (edición rápida)             │
-│ ││ └ isotipo SVG (link a portada)                                             │
+│ ││ [☆ Amereida]  [🔍 buscar…]  [☰▾]  [✎] [▤▾]   [🔔][👤][⚙]│  │   │
+│ ││ │             │             │     │   │       │   │   │  │  │   │
+│ ││ │             │             │     │   │       │   │   └ sh-prefs-trigger
+│ ││ │             │             │     │   │       │   └ user-menu          │
+│ ││ │             │             │     │   │       └ notificaciones (Echo)  │
+│ ││ │             │             │     │   └ menú "Página" (.sh-pagemenu)   │
+│ ││ │             │             │     └ lápiz (edición rápida)             │
+│ ││ │             │             └ sitenav (megamenú) "Navegación"          │
+│ ││ │             └ búsqueda                                               │
+│ ││ └ isotipo SVG (link a portada)                                         │
 │ │└────────────────────────────────────────────────────────────────────┘      │
 │ │                                                                            │
 │ │┌─ .sn-shell ───────────────────────────── (max-width: --sn-shell 82rem) ─┐ │
@@ -155,7 +157,7 @@ Notas:
 - La búsqueda es el **mismo** `<form id="searchform">`: en desktop está
   visible inline, en compact se oculta y un trigger (lupa) abre el form
   como modal. No hay duplicación.
-- El isotipo en compact es el **glifo cuadrado** (`casiopea-icon.svg`):
+- El isotipo en compact es el **glifo cuadrado** (`amereida-icon.svg`):
   constelación sola, sin wordmark, en cuadrado de 2 rem.
 - El JS escucha `matchMedia('(max-width: 48rem)')` para alternar.
 

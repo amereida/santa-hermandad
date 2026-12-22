@@ -247,7 +247,7 @@ def load_icons_sprite():
 
 
 # ── isotipo de marca inline ─────────────────────────────────────────────
-# Antes íbamos por <img src="…casiopea-icon.svg">: el SVG queda en su propio
+# Antes íbamos por <img src="…amereida-icon.svg">: el SVG queda en su propio
 # documento → no hereda los tokens del host (`currentColor`, `--sh-paper`),
 # así que el isotipo aparece como cuadrado negro fijo y no acompaña al cambio
 # de tema. Solución: inlinear el archivo en el HTML para que los var(--…)
@@ -737,11 +737,11 @@ alineado de otro modo)&lt;/div&gt;</pre>
   <h3 class="spec-subh">Combinación de ejes</h3>
   <p class="meta">El punto de que sean cinco ejes ortogonales: se apilan en un
   mismo <code>class=</code>, en cualquier orden, y se mezclan con los helpers
-  propios del skin (<code>fw-*</code> de ancho, <code>grid</code>,
+  propios del skin (<code>grid</code>,
   <code>fondo-*</code>). Un titular de portada rara vez necesita una plantilla
   nueva: necesita tres clases.</p>
   <div class="grilla cols-2 spec-usage">
-<pre class="howto-code">&lt;div class="jumbo serif center nova fw-90"&gt;
+<pre class="howto-code">&lt;div class="jumbo serif center nova"&gt;
 Travesía a Punta Arenas
 &lt;/div&gt;
 
@@ -755,7 +755,7 @@ punto mayor que el cuerpo.
 &lt;/p&gt;</pre>
     <div class="sh-paper sh-body demo">
       <div class="mw-parser-output">
-        <div class="jumbo serif center nova fw-90"><p>Travesía a Punta Arenas</p></div>
+        <div class="jumbo serif center nova"><p>Travesía a Punta Arenas</p></div>
         <div class="sm uppercase center"><p>Taller de Amereida · 2026</p></div>
         <p class="lg serif justify">Un párrafo de entrada, en serif y un punto
         mayor que el cuerpo, que sigue justificado como el resto de la hoja y
@@ -807,67 +807,6 @@ de Valparaíso
     del wikitexto, que emite <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code>. Y si
     una combinación se repite en muchas páginas, deja de ser un helper y
     corresponde una plantilla con su <code>TemplateStyles</code>.</p>
-    <p><strong>Ancho tipográfico.</strong> Las clases de familia cambian la
-    familia pero heredan el ancho del cuerpo (<code>--sh-text-width</code>, 80 %
-    en sans y 62,5 % en serif). Un <code>class="serif"</code> leído en modo sans
-    sale a 80 %, más ancho de lo que la serif se diseñó. Si el ancho importa,
-    fijalo: <code>class="serif fw-60"</code>.</p>
-  </div>
-</section>
-
-<section class="comp">
-  <h2 id="fw">Ancho de fuente — <code>fw-50</code> … <code>fw-150</code></h2>
-  <p class="meta">Sexto eje, ortogonal a los cinco de arriba y —como ellos— en
-  la skin (nunca en TemplateStyles). Existen porque el
-  sanitizador de TemplateStyles (css-sanitizer) <strong>no acepta
-  <code>font-stretch:&nbsp;80%</code></strong> —solo palabras clave—, así que una
-  plantilla no puede condensar por porcentaje en su propio <code>styles.css</code>.
-  La skin no está sanitizada y lo expone como clase: se escribe
-  <code>class="fw-90"</code> y nunca se toca <code>font-stretch</code> en CSS
-  sanitizado. <code>fw-NN</code> = <code>font-stretch: NN%</code> (eje
-  <code>wdth</code> de las fuentes variables del skin). La escala va
-  <strong>de 10 en 10, de 50 a 150</strong>; siguen publicados
-  <code>fw-75</code> <code>fw-85</code> <code>fw-95</code> (pasos de 5 heredados
-  de v0.6.14). <code>font-stretch</code> hereda → en un <code>&lt;div&gt;</code>
-  el ancho fluye a los párrafos internos.</p>
-  <div class="spec-notes" style="border-left:3px solid var(--sh-nova);padding-left:1em">
-    <p>Avenida es estática: las clases <code>fw-*</code> se conservan por
-    compatibilidad, pero no interpolan su ancho. La variante condensada es
-    una familia separada: <code>Avenida Condensed</code>.</p>
-  </div>
-  <div class="grilla cols-2 spec-usage">
-<pre class="howto-code">&lt;span class="fw-100"&gt;Ancho normal&lt;/span&gt;
-&lt;span class="fw-90"&gt;Condensada 90%&lt;/span&gt;
-&lt;span class="fw-80"&gt;Condensada 80% (= cuerpo)&lt;/span&gt;
-
-&lt;!-- fuera de 75-100: fija la familia --&gt;
-&lt;span class="serif fw-130"&gt;Expandida&lt;/span&gt;
-
-&lt;div class="fw-90"&gt;
-Un bloque entero: el ancho
-se hereda a los &lt;p&gt; internos.
-&lt;/div&gt;</pre>
-    <div class="sh-paper sh-body demo">
-      <div class="mw-parser-output">
-        <p style="margin:0"><span class="fw-150">Aa Hh — 150 (clampa en sans)</span></p>
-        <p style="margin:0"><span class="fw-130">Aa Hh — 130 (clampa en sans)</span></p>
-        <p style="margin:0"><span class="fw-110">Aa Hh — 110 (clampa en sans)</span></p>
-        <p style="margin:0"><span class="fw-100">Aa Hh — 100 (ancho normal)</span></p>
-        <p style="margin:0"><span class="fw-90">Aa Hh — 90</span></p>
-        <p style="margin:0"><span class="fw-80">Aa Hh — 80 (= cuerpo en sans)</span></p>
-        <p style="margin:0"><span class="fw-75">Aa Hh — 75 (piso real de Plex Sans)</span></p>
-        <p style="margin:0"><span class="fw-70">Aa Hh — 70 (clampa a 75 en sans)</span></p>
-        <p style="margin:0"><span class="fw-50">Aa Hh — 50 (clampa a 75 en sans)</span></p>
-      </div>
-    </div>
-  </div>
-  <div class="spec-notes">
-    <p>Ortogonales: se combinan con los helpers tipográficos
-    (<code>class="lg serif fw-90"</code>). Si dos filas de la demo se ven
-    idénticas, no es un error del espécimen: es el clamp de la fuente. Para un
-    ancho por fuera de la escala, la plantilla puede escribir
-    <code>font-stretch: var(--tu-prop)</code>: <code>var()</code> sí pasa el
-    sanitizador aunque el porcentaje literal no.</p>
   </div>
 </section>
 
@@ -2074,10 +2013,6 @@ Archivo:C.jpg|Tercera obra
             <td><code>&lt;span class="nova"&gt;…&lt;/span&gt;</code></td>
             <td>Color de texto por rol; voltea con el tema. El color nunca debe ser el único portador del significado. Para fondos usar las bandas <code>fondo-*</code>.</td>
             <td><a href="#texto">demo</a></td></tr>
-        <tr><td><code>fw-50</code> … <code>fw-150</code> (de 10 en 10, más <code>fw-75</code> <code>fw-85</code> <code>fw-95</code>)</td>
-            <td><code>&lt;div class="fw-85"&gt;…&lt;/div&gt;</code></td>
-            <td>Ancho de fuente por el eje variable. Existen porque TemplateStyles no acepta <code>font-stretch</code> en porcentaje. Lo que se ve queda recortado al rango de la familia (sans 75–100, serif 62,5–100).</td>
-            <td><a href="#fw">demo</a></td></tr>
       </tbody>
     </table>
 
@@ -2542,13 +2477,12 @@ def body_aplicados_tipografia():
 | 1981–1995
 |}}</code></pre>
 <h2 id="t-cla">Clases de texto en contexto</h2>
-<div class="jumbo serif center nova fw-90"><p>Travesía a Punta Arenas</p></div>
+<div class="jumbo serif center nova"><p>Travesía a Punta Arenas</p></div>
 <div class="sm uppercase center"><p>Taller de Amereida · primavera 2026</p></div>
 <p class="lg serif">Una entradilla en serif, un punto mayor que el cuerpo, que presenta el tema antes del desarrollo.</p>
 <p>{P1} <span class="nova bold">Nova</span>, <span class="ok bold">correcto</span>, <span class="warn bold">atención</span> y <span class="danger bold">error</span> son los cuatro colores de texto por rol.</p>
 <div class="right"><p class="sm">Un párrafo pequeño alineado a la derecha, para créditos o firma.</p></div>
 <p class="mono xs">2026-10-21 · ficha generada automáticamente · revisión 4812</p>
-<div class="fw-70"><p>Un bloque entero condensado al 70 % con <code>fw-70</code>; el ancho se hereda a los párrafos internos. {P3}</p></div>
 <h2 id="t-ref">Notas y referencias</h2>
 <p>Las citas al pie se escriben con la etiqueta de referencia<sup class="reference" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup> y MediaWiki las reúne al final<sup class="reference" id="cite_ref-2"><a href="#cite_note-2">[2]</a></sup>.</p>
 <div class="mw-references-wrap"><ol class="references">
@@ -2690,7 +2624,7 @@ def body_aplicados_diagramaciones():
     cards = card("Atmósfera de colores afectados", "Andrés Aliaga", "Taller Luz y Color") + card("Portafolio Web", "Martín Araneda", "Construcción 4º DG", PH_BLOCK) + card("Ciclo Proyecto Final", "Andrea Leiva", "Módulo Investigación")
     content = f"""<div class="full-width" style="aspect-ratio: 21/8; overflow: hidden;"><img src="{PHOTO}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 30%"></div>
 <div class="fondo-info xs serif pegado"><strong>Mapa de anotaciones hechas con Con§tel.</strong> Para activar esta función, habilítala en tus preferencias.</div>
-<div class="jumbo serif center nova fw-90"><p>Amereida</p></div>
+<div class="jumbo serif center nova"><p>Amereida</p></div>
 <div class="sm uppercase center"><p>Escuela de Arquitectura y Diseño · Pontificia Universidad Católica de Valparaíso</p></div>
 <div class="center"><p class="lg serif">{P3}</p></div>
 <div class="fondo-ambar sm">Si es la primera vez que estás acá, lee las <a href="#">reglas básicas para colaborar</a> antes de crear una página.</div>

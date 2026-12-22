@@ -2,10 +2,10 @@
 
 Plan accionable. Principios en [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
-## Cómo se desarrolla (entorno local Casiopea)
+## Cómo se desarrolla (entorno local Amereida)
 
-- Repo **independiente** en `~/Sites/casiopea/skins/santa-hermandad/` (este).
-  Symlink `…/casiopea/w/skins/Santa Hermandad → ../../skins/santa-hermandad` lo conecta
+- Repo **independiente** en `~/Sites/amereida/skins/santa-hermandad/` (este).
+  Symlink `…/amereida/w/skins/SantaHermandad → ../../skins/santa-hermandad` lo conecta
   a la wiki local sin copiar nada.
 - Editar aquí → recargar navegador. `$wgDefaultSkin` **no** se cambia: se
   compara A/B con `?useskin=santa-hermandad` vs `?useskin=vector-2022` en cualquier
@@ -92,7 +92,7 @@ Decidir herramienta (pendiente del PLAN del proyecto).
 - [ ] Móvil/responsive sin overflow horizontal.
 - [ ] Contraste WCAG AA mínimo.
 - [ ] Sin errores en consola en páginas comunes.
-- [ ] Instalable en Casiopea limpia con `wfLoadSkin('Santa Hermandad')` sin pasos
+- [ ] Instalable en Amereida limpia con `wfLoadSkin('Santa Hermandad')` sin pasos
       manuales extra.
 
 ## Decisiones

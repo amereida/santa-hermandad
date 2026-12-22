@@ -191,7 +191,7 @@ comportamiento debería reflejarse también ahí.
   solo cubría `thead` y la primera fila; así que en modo oscuro toda `th`
   fuera de esa posición quedaba con tinta clara sobre el gris claro del core.
   El caso que lo destapa es la tabla de **cabecera por fila** (primera columna
-  escrita con `!`), como las de `Casiopea:Política de privacidad`: sus rótulos
+  escrita con `!`), como las de `Amereida:Política de privacidad`: sus rótulos
   eran invisibles. Ahora el fondo se apaga en TODA `th` de
   `wikitable`/`smwtable`/`broadtable`, y el peso tipográfico queda como única
   marca de cabecera —coherente con el diseño sin rellenos ni filetes
@@ -355,8 +355,8 @@ comportamiento debería reflejarse también ahí.
   (glifo compacto) — apuntan a un **SVG en el sistema de archivos del servidor**
   que el skin lee e incrusta *inline* (para conservar el tematizado
   claro/oscuro vía `currentColor`; un `<img>` de `$wgLogos` no se puede
-  recolorear). Si no se definen, cae al bundle `resources/casiopea*.svg`, así
-  que el repo corre out-of-the-box y Casiopea no cambia. El skin deja de estar
+  recolorear). Si no se definen, cae al bundle `resources/amereida*.svg`, así
+  que el repo corre out-of-the-box y Amereida no cambia. El skin deja de estar
   casado con la marca de una wiki particular. Contrato del SVG claro-oscuro
   (todo `currentColor`, sin colores fijos, fondo transparente, autocontenido) y
   dimensiones recomendadas (wordmark ~4.6:1, glifo 1:1) documentados en el
@@ -364,7 +364,7 @@ comportamiento debería reflejarse también ahí.
   Se prefiere config propia a `$wgLogos` a propósito (ver README).
 - **Assets de validación** en `docs/examples/` (`logo-prueba.svg`,
   `logo-prueba-icono.svg`): logos de prueba contract-compliant, distintos del de
-  Casiopea, para confirmar el flujo de config en el servidor antes de poner un
+  Amereida, para confirmar el flujo de config en el servidor antes de poner un
   logo real. Ver `docs/examples/README.md`.
 
 ### Fixed

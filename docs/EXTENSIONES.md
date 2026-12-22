@@ -100,7 +100,7 @@ En total, **47 módulos CSS** de **22 extensiones** quedan absorbidos.
 `VisualEditor`, `DiscussionTools`, `MultimediaViewer`, `Scribunto`,
 `AbuseFilter`, `OATHAuth`, `CodeEditor`, `CiteThisPage`, `Interwiki`,
 `SyntaxHighlight`, `TemplateDataGenerator` — no se activan en la wiki
-de [Casiopea](https://wiki.ead.pucv.cl) de producción y se omitieron
+de [Amereida](http://amereida.cl) de producción y se omitieron
 del primer corte. Para integrarlas, repetir el flujo descrito abajo.
 
 ## Flujo para absorber una extensión nueva

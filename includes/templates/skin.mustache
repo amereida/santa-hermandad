@@ -19,7 +19,7 @@
 
 {{#is-sh-fullscreen}}
 {{!	ExperimentalCanvas: la página posee el viewport. La única
-	afordancia persistente es el isotipo Casiopea en la esquina
+	afordancia persistente es el isotipo Amereida en la esquina
 	superior derecha; al activarse abre un modal único que reúne
 	—en secciones— Portada, Búsqueda, Navegación, Esta página,
 	Cuenta y Preferencias. Sin "salir de pantalla completa" — el
@@ -175,7 +175,7 @@
 	<header class="sh-header" role="banner">
 		<div class="sh-header-bar">
 			{{!	Marca + navegación, juntas a la izquierda: el isotipo
-				(logotipo "Casiopea" + constelación, SVG colorizable →
+				(logotipo "Amereida" + cruces, SVG colorizable →
 				portada; el wordmark va dentro, sin texto aparte) pegado al
 				menú hamburguesa de navegación del sitio. El isotipo trae
 				DOS variantes inline: el wordmark (desktop) y el glifo
@@ -186,36 +186,6 @@
 					aria-label="{{msg-santa-hermandad-home}}" title="{{msg-santa-hermandad-home}}">
 					{{#sh-isotype}}<span class="sh-isotype-full">{{{svg}}}</span><span class="sh-isotype-compact">{{{svg-icon}}}</span>{{/sh-isotype}}
 				</a>
-
-				{{!	Navegación del SITIO (Escuela/Wiki/Navegación…). La caja
-					de herramientas ("Herramientas y más") vive en el pie. }}
-				{{#sh-has-sitenav}}
-				<nav class="sh-md sh-sitenav" id="sh-nav" tabindex="-1" aria-label="{{msg-santa-hermandad-nav}}">
-					<button type="button" class="sh-md-trigger sh-md-icononly" aria-expanded="false"
-						aria-haspopup="true" data-sh-menu
-						title="{{msg-santa-hermandad-nav}}" aria-label="{{msg-santa-hermandad-nav}}">
-						<svg class="sh-i" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#sh-i-menu"/></svg>
-						<svg class="sh-i sh-md-caret" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><use href="#sh-i-chevron-down"/></svg>
-					</button>
-					<div class="sh-menu-list sh-megamenu" aria-label="{{msg-santa-hermandad-sidebar}}">
-						<header class="sh-modal-head">
-							<h2 class="sh-modal-title">{{msg-santa-hermandad-nav}}</h2>
-							<button type="button" class="sh-modal-x" data-sh-menu-close
-								aria-label="{{msg-santa-hermandad-close}}" title="{{msg-santa-hermandad-close}}">
-								<svg class="sh-i" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#sh-i-x"/></svg>
-							</button>
-						</header>
-						<div class="sh-modal-body">
-							{{#sh-sitenav}}
-							<section class="sh-mm-sec">
-								{{#label}}<h2 class="sh-mm-h">{{.}}</h2>{{/label}}
-								<ul id="{{id}}">{{{html-items}}}</ul>
-							</section>
-							{{/sh-sitenav}}
-						</div>
-					</div>
-				</nav>
-				{{/sh-has-sitenav}}
 			</div>
 
 			{{!	Buscador. Desktop: input visible inline. Compact viewport:
@@ -246,6 +216,36 @@
 				</form>
 			</div>
 			{{/data-search-box}}
+
+			{{!	Navegación del SITIO (Escuela/Wiki/Navegación…). La caja
+				de herramientas ("Herramientas y más") vive en el pie. }}
+			{{#sh-has-sitenav}}
+			<nav class="sh-md sh-sitenav" id="sh-nav" tabindex="-1" aria-label="{{msg-santa-hermandad-nav}}">
+				<button type="button" class="sh-md-trigger sh-md-icononly" aria-expanded="false"
+					aria-haspopup="true" data-sh-menu
+					title="{{msg-santa-hermandad-nav}}" aria-label="{{msg-santa-hermandad-nav}}">
+					<svg class="sh-i" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#sh-i-menu"/></svg>
+					<svg class="sh-i sh-md-caret" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><use href="#sh-i-chevron-down"/></svg>
+				</button>
+				<div class="sh-menu-list sh-megamenu" aria-label="{{msg-santa-hermandad-sidebar}}">
+					<header class="sh-modal-head">
+						<h2 class="sh-modal-title">{{msg-santa-hermandad-nav}}</h2>
+						<button type="button" class="sh-modal-x" data-sh-menu-close
+							aria-label="{{msg-santa-hermandad-close}}" title="{{msg-santa-hermandad-close}}">
+							<svg class="sh-i" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#sh-i-x"/></svg>
+						</button>
+					</header>
+					<div class="sh-modal-body">
+						{{#sh-sitenav}}
+						<section class="sh-mm-sec">
+							{{#label}}<h2 class="sh-mm-h">{{.}}</h2>{{/label}}
+							<ul id="{{id}}">{{{html-items}}}</ul>
+						</section>
+						{{/sh-sitenav}}
+					</div>
+				</div>
+			</nav>
+			{{/sh-has-sitenav}}
 
 			{{!	Bloque "Página": acciones de edición SUBIDAS a la barra como
 				solo-íconos (Editar; Editar con formulario condicional, solo
@@ -388,7 +388,7 @@
 
 				{{{html-title-heading}}}
 
-				{{!	Sin scaffolding decorativo (ni tagline "De Casiopea" ni caja
+				{{!	Sin scaffolding decorativo (ni tagline "De Amereida" ni caja
 					.sh-subhead). Se emiten SOLO las inyecciones de core que el
 					contrato de fidelidad exige: html-subtitle (avisos de
 					redirección/contexto) y el enlace de restaurar. Vacíos no

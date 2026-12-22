@@ -269,7 +269,7 @@ misma escala `0/s/m/l`. Se combinan entre sí y con `gap-*`
 
 Modificador para `<table class="wikitable template">`. Nombre **bilingüe**:
 `template` (canónico) y `plantilla` (alias en español, retrocompatible).
-Pensado para las fichas de plantillas Casiopea (perfiles, fichas técnicas,
+Pensado para las fichas de plantillas Amereida (perfiles, fichas técnicas,
 créditos): convierte la tabla en una **ficha vertical clave→valor** — sin
 filetes, la etiqueta (`!`) a la **derecha en versalita tenue** y el valor (`|`)
 a la izquierda. Llena el ancho de la hoja y corre a ¾ de la línea base. Es una
@@ -355,66 +355,6 @@ un `<a>`. El volteo del texto no depende de que haya un enlace dentro. El alto e
 calza igual en los tres casos y no rompe la retícula. Debe vivir dentro de
 `.sn-body`.
 
-### `fw-*` — ancho de fuente (font-stretch)
-
-Condensan (o normalizan) el texto por el eje `wdth` de las fuentes variables
-del skin. Existen **porque el sanitizador de TemplateStyles no acepta
-`font-stretch: <porcentaje>`** (solo palabras clave), así que una plantilla no
-puede condensar por porcentaje en su propio `styles.css`. La skin no está
-sanitizada: expone el ancho como clase y el editor nunca escribe `font-stretch`
-en CSS sanitizado.
-
-```wiki
-<span class="fw-90">Texto condensado al 90%</span>
-
-<div class="fw-85">
-Un bloque entero: el ancho se hereda a los párrafos internos.
-</div>
-```
-
-`fw-NN` = `font-stretch: NN%`. Disponibles de 10 en 10: `fw-50` `fw-60` `fw-70`
-`fw-80` `fw-90` `fw-100` `fw-110` `fw-120` `fw-130` `fw-140` `fw-150`. Además
-siguen publicados `fw-75` `fw-85` `fw-95` (pasos de 5 heredados de v0.6.14, para
-no romper el wikitexto que ya los usa).
-
-#### ⚠️ Qué se ve de verdad
-
-La escala **declarada** va 50–150, pero el navegador **clampa en silencio** al
-rango del `woff2` que servimos, y ese rango depende de la familia:
-
-| Familia | `wdth` del woff2 | Tramo que SÍ se ve | Qué pasa fuera |
-|---|---|---|---|
-| **IBM Plex Sans** (por defecto) | 75–100 | **75–100** | `fw-50/60/70` → se ven como 75 · `fw-110`…`fw-150` → se ven como 100 |
-| **Roboto Serif** (modo serif) | 62.5–100 | **62.5–100** | `fw-50/60` → se ven como 62.5 · `fw-110`…`fw-150` → se ven como 100 |
-
-**Ojo con esto: la familia la elige el LECTOR**, no quien escribe (menú del skin,
-preferencia `family`, default sans). Así que el mismo `fw-130` puede verse
-expandido para un lector en serif y clampado a 100 para uno en sans. Si vas a
-usar un ancho fuera de 75–100, **fija la familia en el propio elemento**
-(`class="serif fw-130"`) para que el resultado no dependa de la preferencia
-ajena.
-
-**Por qué no se puede arreglar del todo:** IBM Plex Sans **no tiene ancho
-expandido** — su eje llega a 100 y punto, no es cosa del subset. Los tramos
-`fw-110`…`fw-150` solo pueden existir en Roboto Serif, y hoy tampoco: nuestro
-`woff2` va instanciado a 62.5–100 (upstream trae 50–150; se recortó en v0.2.4
-para bajar la familia de ~1.6 MB a ~0.9 MB). Para activarlos hay que reconstruir
-el `woff2` sin recortar el eje **y** fijar `serif` en el elemento.
-
-**Otras consecuencias:**
-- En modo **sans**, el cuerpo corre condensado a `--sn-text-width` (**80%**):
-  `fw-80` = el cuerpo, `fw-100` devuelve el texto a ancho normal, `fw-75` lo
-  aprieta al máximo que da la fuente. En modo **serif** el cuerpo va más
-  apretado (62.5%), así que ahí toda la escala lee **más ancha** que el cuerpo:
-  la escala es absoluta, no relativa al cuerpo.
-- `font-stretch` **hereda**: puesta en un `<div>`, el ancho fluye a los `<p>`,
-  `<li>` y leyendas internos. Las cabeceras conservan su ancho normal.
-- **Ortogonales**: se combinan con los demás helpers
-  (`class="lg serif fw-90"`).
-- Para un ancho por fuera de la escala (p. ej. un titular serif más apretado),
-  la plantilla puede escribir `font-stretch: var(--tu-prop)` en su `styles.css`:
-  `var()` sí pasa el sanitizador (aunque el porcentaje literal no).
-
 ### Clases tipográficas de contenido (las trae el skin desde v0.8.0)
 
 Utilitarias ortogonales que se **combinan** (`class="lg serif center nova"`).
@@ -452,11 +392,6 @@ chrome administrable (`Santa Hermandad:Aviso`, `Santa Hermandad:Pie`).
 > invita a que vuelvan a divergir. Si tu wiki las había personalizado, el sitio
 > para retocarlas ahora es `resources/santa-hermandad.css`, no `Common.css`
 > (desde ahí ya no se pueden sobrescribir sin `!important`).
-
-**Ancho tipográfico y familia.** Las clases de familia cambian la familia pero
-heredan el ancho del cuerpo (`--sn-text-width`: 80 % en sans, 62,5 % en serif).
-Un `class="serif"` leído en modo sans sale a 80 %, más ancho de lo que la serif
-se diseñó. Si el ancho importa, fijalo: `class="serif fw-60"`.
 
 ## 3. Comportamientos del skin sobre wikitexto estándar
 

@@ -21,7 +21,7 @@ body {
 	margin: 0;
 	font-family: var(--sh-font-text);
 	font-size: var(--sh-fs-base);
-	font-weight: 400;
+	font-weight: 450;
 	line-height: var(--sh-leading);
 	color: var(--sh-ink);
 	background-color: var(--sh-field);
@@ -161,8 +161,7 @@ html[data-sh-modal] .sh-header {
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
 }
-/* Cabecera despejada: isotipo · pestañas de página · buscador · usuario.
-   La navegación del sitio vive en el pie. */
+/* Cabecera: isotipo · buscador · navegación · pestañas de página · usuario. */
 .sh-header-bar {
 	display: flex; align-items: center;
 	justify-content: space-between;       /* repartidos de forma homogénea */
@@ -171,12 +170,12 @@ html[data-sh-modal] .sh-header {
 	padding: var(--sh-s-3) var(--sh-s-4);
 }
 
-/* Marca + navegación juntas a la izquierda (iso pegado a la hamburguesa). */
+/* Marca a la izquierda (isotipo solo). */
 .sh-brandnav {
 	display: flex; align-items: center; gap: var(--sh-s-2); flex: none;
 }
 
-/* — Isotipo: logotipo "Casiopea" + constelación (SVG colorizable). El
+/* — Isotipo: logotipo "Amereida" + cruces (SVG colorizable). El
    wordmark va EN el SVG; sin texto aparte. Monocromo currentColor →
    tematizable (tinta en claro/oscuro; acento sutil al hover). */
 /* Mismo color que el resto de íconos/enlaces del toolbar (nunca rojo):
@@ -404,7 +403,7 @@ html[data-sh-modal] .sh-header {
 .sh-md-caret { transition: transform var(--sh-dur-1) var(--sh-ease); }
 .sh-md-trigger[aria-expanded="true"] .sh-md-caret { transform: rotate(180deg); }
 .sh-md .sh-menu-list { left: 0; right: auto; }
-.sh-usermenu .sh-menu-list, .sh-pagemenu .sh-menu-list { right: 0; left: auto; }
+.sh-sitenav .sh-menu-list, .sh-usermenu .sh-menu-list, .sh-pagemenu .sh-menu-list { right: 0; left: auto; }
 
 /* Popover base */
 .sh-menu-list {
@@ -704,7 +703,6 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
 .sh-subtitle {
 	color: var(--sh-ink-soft); font-size: var(--sh-fs-sm); margin: 0;
 	text-transform: uppercase;
-	font-stretch: condensed;
 	letter-spacing: .25ex;
 }
 /* #contentSub sin la versalita editorial: texto tal cual, sin interletraje
@@ -781,28 +779,13 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
 
 /* ─────────────── Cuerpo: ritmo editorial ─────────────── */
 
-.sh-body { min-width: 0; font-stretch: var(--sh-text-width); }
+.sh-body { min-width: 0; }
 /* El ancho de la HOJA lo fija --sh-measure (.sh-paper-wrap). Esa es la
    medida de lectura: TODO el contenido —párrafos, cabeceras, listas, tablas,
    fichas, figuras— vive dentro de ella al 100 %. (Las imágenes `.full-width`
    son la única excepción: sangran hasta --sh-shell con margen negativo.) */
 
 
-.sh-body .fw-150 { font-stretch: 150%; }
-.sh-body .fw-140 { font-stretch: 140%; }
-.sh-body .fw-130 { font-stretch: 130%; }
-.sh-body .fw-120 { font-stretch: 120%; }
-.sh-body .fw-110 { font-stretch: 110%; }
-.sh-body .fw-100 { font-stretch: 100%; }
-.sh-body .fw-90  { font-stretch: 90%; }
-.sh-body .fw-80  { font-stretch: 80%; }
-.sh-body .fw-70  { font-stretch: 70%; }
-.sh-body .fw-60  { font-stretch: 60%; }
-.sh-body .fw-50  { font-stretch: 50%; }
-
-.sh-body .fw-95  { font-stretch: 95%; }
-.sh-body .fw-85  { font-stretch: 85%; }
-.sh-body .fw-75  { font-stretch: 75%; }
 
 
 
@@ -817,7 +800,7 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
 }
 :is(.sh-body, .sh-notice-body, .sh-footer-managed) .lg { font-size: var(--sh-fs-lg); }
 :is(.sh-body, .sh-notice-body, .sh-footer-managed) .sm { font-size: calc(var(--sh-fs-sm) * var(--sh-font-scale)); }
-:is(.sh-body, .sh-notice-body, .sh-footer-managed) .xs { font-size: calc(var(--sh-fs-xs) * var(--sh-font-scale)); }
+:is(.sh-body, .sh-notice-body, .sh-footer-managed) .xs { font-size: calc(var(--sh-fs-xs) * var(--sh-font-scale) * .95); font-weight: 300; line-height: 1.5; }
 
 /* Eje 2 — FAMILIA. La del cuerpo la elige el LECTOR desde el menú de usuario;
    estas clases la fijan para un fragmento concreto. Úsalas cuando el contraste
@@ -872,12 +855,6 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
 	border: 0;
 	padding: 0;
 	display: block;
-	font-stretch: 100%;   /* ancho normal: la condensada (--sh-text-width) es solo del cuerpo */
-}
-/* Las cabeceras envueltas por Parsoid: el <hN> interno también a 100% (hereda
-   de .sh-body el font-stretch condensado si no se resetea aquí). */
-.sh-body :is(.mw-heading1, .mw-heading2, .mw-heading3, .mw-heading4, .mw-heading5, .mw-heading6) > :is(h1, h2, h3, h4, h5, h6) {
-	font-stretch: 100%;
 }
 /* Además, MW `elements` impone `h1..h6, .mw-heading { color:#000 }` con
    especificidad bare (0,0,1) → en modo oscuro deja headings negros sobre
@@ -945,12 +922,12 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
 .sh-body :is(h5, .mw-heading5) {
 	font-size: var(--sh-fs-base);
 	margin: var(--sh-baseline) 0 0; font-weight: 500;   /* el acento rojo lo da la regla transversal de abajo */
-	text-transform: uppercase; font-stretch: 85%;
+	text-transform: uppercase;
 }
 .sh-body :is(h6, .mw-heading6) {
 	font-size: calc(var(--sh-fs-base) * 0.9);
 	margin: var(--sh-baseline) 0 0; font-weight: 400;
-	text-transform: uppercase; font-stretch: 85%;
+	text-transform: uppercase;
 	/* tinta del contexto: el nivel más bajo del par no lleva acento. */
 }
 /* Acento carmín del h5 — TRANSVERSAL: el h5 va en --sh-nova en CUALQUIER
@@ -1052,18 +1029,15 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
 	margin: var(--sh-baseline) 0;
 	padding: 0 0 0 var(--sh-s-5);
 	font-family: var(--sh-font-quote); font-optical-sizing: auto;
-	font-stretch: 100%;
 	font-size: var(--sh-fs-md);
 	color: var(--sh-ink-soft); line-height: var(--sh-baseline);
 }
 .sh-body blockquote p:last-child { margin-bottom: 0; }
-/* Verso: voz editorial propia (tokens --sh-poem-*): columna más estrecha que
-   el cuerpo (font-stretch condensado), tamaño algo menor —% del cuerpo, así
-   respeta la preferencia FontSize— y peso medio. line-height sigue en el
-   baseline para no romper el ritmo pese al tamaño menor. */
+/* Verso: voz editorial propia (tokens --sh-poem-*): tamaño algo menor —% del
+   cuerpo, así respeta la preferencia FontSize— y peso medio. line-height sigue
+   en el baseline para no romper el ritmo pese al tamaño menor. */
 .sh-body .poem {
 	font-family: var(--sh-font-quote); font-optical-sizing: auto;
-	font-stretch: var(--sh-poem-width);
 	font-weight: var(--sh-poem-weight);
 	font-size: var(--sh-poem-size); line-height: var(--sh-baseline);
 	color: var(--sh-ink);
@@ -1236,7 +1210,7 @@ html[data-sh-notice-hide] .sh-notice { display: none; }
    Variante .mw-empty-elt: los Widgets emiten un salto de línea inicial antes de
    su HTML de bloque, y MW deja un `<p class="mw-empty-elt">` vacío como primer
    hijo de .mw-parser-output, justo antes del `.full-width` (p.ej. Widget:P5 como
-   hero en Discusión:Casiopea). Ese <p> va `display:none` (ver arriba) pero NO
+   hero en Discusión:Ciudad_Abierta). Ese <p> va `display:none` (ver arriba) pero NO
    sale del cómputo de :first-child, así que el `.full-width` deja de ser
    :first-child y la cadena de arriba no dispara. Reconocemos el patrón con
    `p.mw-empty-elt:first-child + .full-width` en cada nivel de wrapper, mismas
@@ -1720,7 +1694,6 @@ canvas, iframe,
 	font-family: var(--sh-font-text);
 	font-size: var(--sh-fs-xs);
 	font-weight: 400;
-	font-stretch: normal;
 }
 
 /* Herramientas y más: SIN título, enlaces comunes en línea (color de enlace,
@@ -1865,7 +1838,7 @@ canvas, iframe,
 /* ─────────── ExperimentalCanvas + UnifiedMenuAffordance ───────────
    Pantalla completa (__PANTALLACOMPLETA__): la página POSEE el viewport.
    El esqueleto se reduce a:
-     · una barra mínima (.sh-fs-bar) con el isotipo cuadrado de Casiopea
+     · una barra mínima (.sh-fs-bar) con el isotipo cuadrado de Amereida
        como único disparador → abre un modal único segmentado.
      · el contenido del wiki (.sh-canvas-body) con padding equivalente al
        de .sh-paper para que tipografía y márgenes vivan como en cualquier
@@ -1991,9 +1964,9 @@ canvas, iframe,
    inline usa currentColor = --sh-ink, oscuro en claro / claro en oscuro). */
 .sh-fs-glyph { color: var(--sh-ink); }
 .sh-fs-glyph {
-	/* Silueta de la constelación como máscara (mismas coordenadas que
-	   casiopea-icon.svg; estrellas opacas, líneas conectoras al 50%). */
-	--sh-glyph-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 148'%3E%3Cg transform='matrix(0.892,0,0,0.892,7.41,23.33)'%3E%3Cg transform='matrix(1.1172,0,0,1.1172,-8.92,-3.72)'%3E%3Cpath d='M 22.676 21.837 L 45.501 59.142 L 77.973 52.747 C 77.973 52.747 98.206 93.357 97.975 93.357 C 97.744 93.357 130.013 63.639 130.013 63.639' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.5'/%3E%3Ccircle cx='22.613' cy='21.911' r='6'/%3E%3Ccircle cx='45.826' cy='57.671' r='6'/%3E%3Ccircle cx='77.438' cy='52.751' r='6'/%3E%3Ccircle cx='97.134' cy='92.888' r='6'/%3E%3Ccircle cx='129.396' cy='63.714' r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+	/* Silueta de las cruces de Amereida como máscara (mismas coordenadas
+	   que amereida-icon.svg). */
+	--sh-glyph-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M-1.8-6H1.8V-1.8H6V1.8H1.8V6H-1.8V1.8H-6V-1.8H-1.8Z' transform='translate(46 15) scale(1.15)'/%3E%3Cpath d='M-1.8-6H1.8V-1.8H6V1.8H1.8V6H-1.8V1.8H-6V-1.8H-1.8Z' transform='translate(15 40) scale(1.15)'/%3E%3Cpath d='M-1.8-6H1.8V-1.8H6V1.8H1.8V6H-1.8V1.8H-6V-1.8H-1.8Z' transform='translate(102 40) scale(1.15)'/%3E%3Cpath d='M-1.8-6H1.8V-1.8H6V1.8H1.8V6H-1.8V1.8H-6V-1.8H-1.8Z' transform='translate(51 78) scale(1.15)'/%3E%3C/svg%3E");
 }
 /* El glifo ES el negativo del cielo: `backdrop-filter: invert(1)` invierte el
    backdrop real (lienzo P5, órbitas, papel) y el `mask` lo recorta a la silueta
@@ -2155,8 +2128,7 @@ canvas, iframe,
 	color: var(--sh-ink);
 	border: 1px solid var(--sh-hairline);
 	border-radius: 999px;
-	/* Mismo tamaño y font-stretch que los nav-links (igualados). */
-	font: inherit; font-size: var(--sh-fs-xs); font-stretch: normal;
+	font: inherit; font-size: var(--sh-fs-xs);
 	text-decoration: none; cursor: pointer;
 	transition: background var(--sh-dur-1), color var(--sh-dur-1),
 		border-color var(--sh-dur-1);
@@ -2320,7 +2292,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 	   reparte todos los gaps por igual, sin los espacios diferenciados que
 	   metían los grupos (isotipo+nav juntos, lápiz+menú juntos). Sólo en móvil;
 	   en desktop los grupos siguen intactos para anclar sus popovers. */
-	.sh-brandnav, .sh-searchbox, .sh-pagecluster, .sh-usertools {
+	.sh-brandnav, .sh-searchbox, .sh-sitenav, .sh-pagecluster, .sh-usertools {
 		display: contents;
 	}
 
@@ -3323,7 +3295,7 @@ textarea.mw-editfont-monospace {
    resources/skinStyles/oojs-ui.css (registrado contra los módulos
    oojs-ui-* en skin.json). Aquí no se parchea OOUI. */
 
-/* ajustes específicos para Casiopea */
+/* ajustes específicos para Amereida */
 
 /* Desplegables */
 .mw-customtoggle{

@@ -49,7 +49,6 @@
 .skin-santa-hermandad .ext-mermaid .edgeLabel,
 .skin-santa-hermandad .ext-mermaid .label {
 	font-family: var(--sh-font-sans) !important;
-	font-stretch: 85% !important;
 }
 
 /* ─── Flowchart / grafos ─── */

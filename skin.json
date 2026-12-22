@@ -18,11 +18,11 @@
 	"config": {
 		"SantaHermandadIsotypePath": {
 			"value": null,
-			"description": "Ruta ABSOLUTA en el sistema de archivos del servidor a un SVG monocromo colorizable (usa currentColor) para el isotipo/wordmark del header. El skin lo lee e inyecta inline, por lo que se tematiza claro/oscuro. Si es null o el archivo no es legible, usa el bundle resources/casiopea.svg. Ver README (seccion \"Logo / isotipo\")."
+			"description": "Ruta ABSOLUTA en el sistema de archivos del servidor a un SVG monocromo colorizable (usa currentColor) para el isotipo/wordmark del header. El skin lo lee e inyecta inline, por lo que se tematiza claro/oscuro. Si es null o el archivo no es legible, usa el bundle resources/amereida.svg. Ver README (seccion \"Logo / isotipo\")."
 		},
 		"SantaHermandadIconPath": {
 			"value": null,
-			"description": "Ruta ABSOLUTA en el sistema de archivos del servidor al glifo compacto (cuadrado, sin wordmark) para viewports estrechos y la barra de pantalla completa. Mismas reglas que SantaHermandadIsotypePath; fallback al bundle resources/casiopea-icon.svg."
+			"description": "Ruta ABSOLUTA en el sistema de archivos del servidor al glifo compacto (cuadrado, sin wordmark) para viewports estrechos y la barra de pantalla completa. Mismas reglas que SantaHermandadIsotypePath; fallback al bundle resources/amereida-icon.svg."
 		}
 	},
 	"AutoloadNamespaces": {

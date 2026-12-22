@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Stellamereida — captura el snapshot de OOUI (tema wikimediaui) desde el
+# Santa Hermandad — captura el snapshot de OOUI (tema wikimediaui) desde el
 # wiki local y lo escribe como resources/skinStyles/oojs-ui.css con header
 # de atribución. El archivo resultante luego se tokeniza con
 # scripts/apply-tokenization.py (las 3 pasadas: hex, codex-vars, medidas).
@@ -18,7 +18,7 @@ from pathlib import Path
 import re
 
 SKIN_ROOT  = Path(__file__).resolve().parent.parent
-OOUI_DIR   = Path("/home/hspencer/Sites/casiopea/w/resources/lib/ooui")
+OOUI_DIR   = Path("/home/hspencer/Sites/amereida/w/resources/lib/ooui")
 OUTPUT     = SKIN_ROOT / "resources" / "skinStyles" / "oojs-ui.css"
 
 MODULES = [
@@ -28,12 +28,12 @@ MODULES = [
 ]
 
 HEADER_TPL = """/* ============================================================
- * skinStyles/oojs-ui.css — Stellamereida
+ * skinStyles/oojs-ui.css — Santa Hermandad
  *
  * Snapshot inicial de OOUI (tema wikimediaui), versión {version},
  * licencia upstream: MIT. Capturado el {today} desde
  * w/resources/lib/ooui/ para absorber los estilos dentro del sistema
- * visual de Stellamereida.
+ * visual de Santa Hermandad.
  *
  * OOUI es la librería de widgets de MediaWiki (botones, campos,
  * casillas, desplegables, diálogos). La usan el editor, Preferencias,
@@ -41,7 +41,7 @@ HEADER_TPL = """/* ============================================================
  *
  * Estos bloques se procesan con scripts/apply-tokenization.py para
  * sustituir hex/@codex-vars/medidas por tokens del skin
- * (var(--sn-...)). Mientras tanto, sirven como referencia exacta de
+ * (var(--sh-...)). Mientras tanto, sirven como referencia exacta de
  * lo que OOUI inyecta hoy.
  *
  * Cargado vía ResourceModuleSkinStyles en skin.json con prefijo `+`

@@ -1,6 +1,6 @@
 <?php
 /**
- * SantaHermandad — skin moderno para Casiopea (e[ad] PUCV).
+ * SantaHermandad — skin moderno para Amereida (e[ad] PUCV).
  *
  * Escrito desde cero: solo extiende SkinMustache (contrato mínimo de MW).
  * Esta clase aporta SOLO el modelo de datos que el spec exige y que el
@@ -54,8 +54,8 @@ class SkinSantaHermandad extends SkinMustache {
 	 *
 	 * DES-HARDCODEADO (config SantaHermandadIsotypePath): si la instalación define
 	 * `$wgSantaHermandadIsotypePath` con una ruta de disco legible, se lee de ahí;
-	 * si no, cae al bundle `resources/casiopea.svg` (default → el repo corre
-	 * out-of-the-box). Así el skin no está casado con Casiopea: cualquier wiki
+	 * si no, cae al bundle `resources/amereida.svg` (default → el repo corre
+	 * out-of-the-box). Así el skin no está casado con Amereida: cualquier wiki
 	 * pone su SVG monocromo en el servidor y setea una línea en LocalSettings.
 	 * Ver README (sección "Logo / isotipo") para el contrato del SVG.
 	 * Degradación: si nada es legible → cadena vacía (el enlace a portada
@@ -68,7 +68,7 @@ class SkinSantaHermandad extends SkinMustache {
 		if ( self::$isotypeSvgCache === null ) {
 			$path = ( $override !== null && $override !== '' && is_readable( $override ) )
 				? $override
-				: __DIR__ . '/../resources/casiopea.svg';
+				: __DIR__ . '/../resources/amereida.svg';
 			self::$isotypeSvgCache = self::readSvg( $path );
 		}
 		return self::$isotypeSvgCache;
@@ -85,7 +85,7 @@ class SkinSantaHermandad extends SkinMustache {
 	 * presentación, ambas alcanzables).
 	 *
 	 * Des-hardcodeado igual que el wordmark: config `SantaHermandadIconPath` →
-	 * bundle `resources/casiopea-icon.svg` de fallback.
+	 * bundle `resources/amereida-icon.svg` de fallback.
 	 *
 	 * @param string|null $override Ruta de disco de config, o null para el bundle.
 	 * @return string
@@ -94,7 +94,7 @@ class SkinSantaHermandad extends SkinMustache {
 		if ( self::$iconSvgCache === null ) {
 			$path = ( $override !== null && $override !== '' && is_readable( $override ) )
 				? $override
-				: __DIR__ . '/../resources/casiopea-icon.svg';
+				: __DIR__ . '/../resources/amereida-icon.svg';
 			self::$iconSvgCache = self::readSvg( $path );
 		}
 		return self::$iconSvgCache;
@@ -228,9 +228,9 @@ class SkinSantaHermandad extends SkinMustache {
 		// — SiteIsotype: DES-HARDCODEADO (skin reutilizable) —
 		// El skin embebe el SVG inline (para tematizar claro/oscuro con
 		// currentColor; un <img> de $wgLogos no se podría recolorear). El asset
-		// deja de estar casado con Casiopea: se lee de la config de disco
+		// deja de estar casado con Amereida: se lee de la config de disco
 		// `$wgSantaHermandadIsotypePath` / `$wgSantaHermandadIconPath` si la instalación
-		// las define, y si no, del bundle `resources/casiopea*.svg` (default →
+		// las define, y si no, del bundle `resources/amereida*.svg` (default →
 		// el repo corre out-of-the-box). Se PREFIERE config propia a $wgLogos a
 		// propósito: $wgLogos entrega una URL (<img>) no tematizable, y además
 		// en producción llevaba el logo del skin viejo (bo). Ver README y spec

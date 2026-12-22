@@ -58,9 +58,6 @@ body::before { display: none !important; }
 	background: transparent !important;
 	background-color: transparent !important;
 }
-/* En pantalla el cuerpo va condensado/medido; impreso, ancho completo dentro
-   del margen de @page. */
-.sh-body { font-stretch: 100% !important; }
 .sh-body > .mw-parser-output > p,
 .sh-body > .mw-parser-output > section > p { width: auto !important; }
 /* BASELINE EN IMPRESIÓN. MediaWiki core inyecta su propia hoja `commonPrint`

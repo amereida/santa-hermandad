@@ -49,7 +49,7 @@ casi sin PHP y favorece código testeable. Es la dirección oficial.
   `currentColor` resuelve la variante clara/oscura sin dos archivos). La ruta
   es config propia del skin —`$wgSanta HermandadIsotypePath` / `$wgSanta HermandadIconPath`
   (rutas de sistema de archivos, no URLs)— y si no se define cae al bundle
-  `resources/casiopea*.svg`, de modo que el repo corre out-of-the-box. Se
+  `resources/amereida*.svg`, de modo que el repo corre out-of-the-box. Se
   prefiere config propia a `$wgLogos` a propósito: `$wgLogos` entrega una URL
   no tematizable. El contrato del SVG (todo `currentColor`, sin colores fijos,
   fondo transparente, autocontenido) y las dimensiones están en el README,
@@ -67,7 +67,7 @@ resultados en formatos diversos). Reglas:
 - Tablas/datatables como componentes: `overflow-x:auto` en contenedores;
   clases opt-in para "nowrap"/overflow sin romper funcionalidad.
 - Sin alturas/anchos rígidos en elementos SMW; layouts líquido-flexibles.
-- Probar con los formatos reales usados en Casiopea: tablas, listas,
+- Probar con los formatos reales usados en Amereida: tablas, listas,
   `#preguntar`, PageForms, `#widget` (Smarty), Mermaid, Maps.
 
 Esta doctrina está **formalizada y es verificable** como el contrato

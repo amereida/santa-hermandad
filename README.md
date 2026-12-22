@@ -24,7 +24,7 @@ $wgSanta HermandadIsotypePath = '/ruta/absoluta/mi-logo.svg';       // wordmark
 $wgSanta HermandadIconPath    = '/ruta/absoluta/mi-icono.svg';      // glifo compacto
 ```
 
-Sin config usa los bundles en `resources/` (`amereida-cruces.svg`, `casiopea-icon.svg`). El SVG debe ser monocromo (`fill="currentColor"`), fondo transparente, texto como `<path>`. Ver `docs/DISENO.md` para las reglas completas.
+Sin config usa los bundles en `resources/` (`amereida.svg`, `amereida-icon.svg`). El SVG debe ser monocromo (`fill="currentColor"`), fondo transparente, texto como `<path>`. Ver `docs/DISENO.md` para las reglas completas.
 
 ## Chrome editable: Aviso y Pie
 
@@ -40,11 +40,11 @@ Si la página está vacía o no existe, el slot no se muestra. Para retirar un a
 ### Namespace protegido (recomendado)
 
 ```php
-define( 'NS_STELLAMEREIDA', 3000 );
-define( 'NS_STELLAMEREIDA_TALK', 3001 );
-$wgExtraNamespaces[NS_STELLAMEREIDA]      = 'Santa Hermandad';
-$wgExtraNamespaces[NS_STELLAMEREIDA_TALK] = 'Santa Hermandad_discusión';
-$wgNamespaceProtection[NS_STELLAMEREIDA]  = [ 'editinterface' ];
+define( 'NS_SANTA_HERMANDAD', 3000 );
+define( 'NS_SANTA_HERMANDAD_TALK', 3001 );
+$wgExtraNamespaces[NS_SANTA_HERMANDAD]      = 'Santa Hermandad';
+$wgExtraNamespaces[NS_SANTA_HERMANDAD_TALK] = 'Santa Hermandad_discusión';
+$wgNamespaceProtection[NS_SANTA_HERMANDAD]  = [ 'editinterface' ];
 ```
 
 Sin el namespace, el skin cae a páginas del espacio principal con título literal `Santa Hermandad:Aviso` (funciona, pero sin protección de escritura).

@@ -32,7 +32,6 @@
 	color: var(--sh-ink-soft, #57514a);
 	text-transform: uppercase;
 	letter-spacing: .12ex;
-	font-stretch: condensed;
 }
 
 /* Spinner: aro girando junto a «Preparando…» mientras se calcula el nº de
@@ -108,7 +107,6 @@
 	color: var(--sh-ink-soft, #57514a);
 	text-transform: uppercase;
 	letter-spacing: .12ex;
-	font-stretch: condensed;
 	cursor: pointer;
 }
 .sh-pp-toclabel input { cursor: pointer; }
@@ -124,7 +122,6 @@
 	color: var(--sh-ink-soft, #57514a);
 	text-transform: uppercase;
 	letter-spacing: .12ex;
-	font-stretch: condensed;
 }
 .sh-pp-size,
 .sh-pp-orient {
@@ -132,7 +129,6 @@
 	font-size: var(--sh-fs-sm, .9rem);
 	text-transform: none;
 	letter-spacing: normal;
-	font-stretch: normal;
 	padding: var(--sh-s-1, .25rem) var(--sh-s-2, .5rem);
 	border: 1px solid var(--sh-hairline, #d8d3ca);
 	border-radius: var(--sh-radius, 4px);

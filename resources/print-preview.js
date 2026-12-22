@@ -205,7 +205,6 @@
 			   contenido lo da íntegro el @page (proporcional al papel), sin padding extra. */
 			'.sh-pp-flow { margin: 0; padding: 0; max-width: none; width: auto; }',
 			'.sh-body, .sh-body .mw-parser-output { max-width: none; width: auto; }',
-			'.sh-body { font-stretch: 100%; }',
 			/* Título de la página: como el flujo no lleva `.sh-paper`, replicamos
 			   aquí la regla del #firstHeading (sin el margin-top negativo, que era
 			   un ajuste de pantalla). */

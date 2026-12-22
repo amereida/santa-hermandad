@@ -116,9 +116,6 @@
 	--sh-serif-grade: 70;
 	font-variation-settings: "GRAD" var(--sh-serif-grade);
 
-	--sh-text-width: 80%;
-
-	--sh-poem-width:  77%;
 	--sh-poem-size:   85%;
 	--sh-poem-weight: 500;
 
